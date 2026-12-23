@@ -1,0 +1,123 @@
+{
+ "renard": [
+  "Le renard n'attend qu'une chose : un seul soir où tu oublies de fermer.",
+  "Avec une porte automatique, voilà à quoi ressemble ta soirée.",
+  "Dix-huit heures. La porte se ferme toute seule.",
+  "Dix-neuf heures trente. Tu rentres tard ? Pas grave, tout est déjà fermé.",
+  "Vingt et une heures. Le renard fait sa ronde... et trouve porte close.",
+  "Vingt-deux heures. Tes poules dorment tranquilles.",
+  "Une porte automatique, à piles. Tu règles l'heure une fois, elle fait le reste.",
+  "Le lien est dans ma bio."
+ ],
+ "reveils": [
+  "Ouvrir le poulailler à six heures du matin, tous les jours...",
+  "En cinq semaines, ça fait trente-cinq réveils. Juste pour ouvrir aux poules.",
+  "Avec une porte automatique ? Zéro réveil.",
+  "Elle s'ouvre toute seule le matin, à l'heure que tu choisis.",
+  "Et elle se ferme toute seule le soir.",
+  "Tu la règles une seule fois. Elle marche à piles, sans câble.",
+  "Le lien est dans ma bio."
+ ],
+ "hiver": [
+  "Tes poules pondent moins en hiver ? C'est normal.",
+  "Voici trois raisons.",
+  "Un : les jours raccourcissent. Une poule a besoin d'environ quatorze heures de lumière pour bien pondre.",
+  "Deux : la mue. Elle refait ses plumes, et son énergie part là-dedans.",
+  "Trois : le froid. Elle garde ses forces pour rester au chaud.",
+  "Pas de panique : la ponte repart au printemps.",
+  "Abonne-toi pour plus d'astuces sur les poules."
+ ],
+ "oeuf": [
+  "Il faut environ vingt-cinq heures à une poule pour fabriquer un seul œuf.",
+  "Regarde le trajet.",
+  "D'abord, le jaune se détache.",
+  "Trois heures plus tard, le blanc s'enroule autour.",
+  "Une heure après, les membranes se forment.",
+  "Puis il faut vingt heures pour que la coquille durcisse. C'est l'étape la plus longue.",
+  "Voilà pourquoi une poule pond au maximum un œuf par jour.",
+  "Abonne-toi pour plus d'astuces sur les poules."
+ ],
+ "heureuse": [
+  "Ta poule va bien si elle fait ces cinq choses.",
+  "Un : elle prend des bains de poussière.",
+  "Deux : elle gratte et picore toute la journée.",
+  "Trois : sa crête est bien colorée.",
+  "Quatre : elle caquette après avoir pondu.",
+  "Cinq : ses yeux sont vifs et brillants.",
+  "Et la tienne, elle fait lesquelles ? Dis-le-moi en commentaire."
+ ],
+ "avantapres": [
+  "Il est vingt et une heures. Tu as oublié de fermer le poulailler.",
+  "Le renard, lui, n'oublie jamais.",
+  "Et le matin, il ne reste que des plumes.",
+  "La solution ? Une porte automatique.",
+  "Le soir, elle se ferme toute seule, à l'heure que tu choisis.",
+  "Le renard peut revenir. C'est raté.",
+  "Et le matin, elle s'ouvre toute seule.",
+  "Le lien est dans ma bio."
+ ],
+ "avantapres2": [
+  "Ce renard va entrer dans ton poulailler.",
+  "Parce que tu as oublié de fermer. Une seule fois.",
+  "Le matin, il ne reste que des plumes.",
+  "Avec une porte automatique, elle se ferme toute seule.",
+  "Le même renard revient.",
+  "Raté !",
+  "Et le matin, elle s'ouvre toute seule.",
+  "Et toi, ce soir, tu as fermé ?"
+ ],
+ "f_reveil": [
+  "Dimanche. Six heures du matin.",
+  "Tes poules veulent sortir. Maintenant.",
+  "Donc tu te lèves. Tous les matins.",
+  "Ou alors : une porte automatique.",
+  "Elle s'ouvre toute seule, à l'heure que tu règles.",
+  "Et toi ? Tu dors.",
+  "Le lien est dans la bio."
+ ],
+ "f_instinct": [
+  "Tes poules rentrent seules le soir. Tu sais pourquoi ?",
+  "La nuit, une poule ne voit presque rien.",
+  "Dès que le soleil baisse, elle file se percher.",
+  "Le problème ? Elle ne ferme pas la porte.",
+  "Et le renard, lui, voit très bien la nuit.",
+  "D'où la porte automatique : elle se ferme toute seule.",
+  "Le renard reste dehors. Lien dans la bio."
+ ],
+ "f_weekend": [
+  "Tu pars en week-end. Qui ouvre à tes poules ?",
+  "Et qui ferme le soir ?",
+  "Pas le voisin. La porte.",
+  "Le matin, elle s'ouvre. Le soir, elle se ferme.",
+  "Toute seule. Sur piles. Sans électricité au jardin.",
+  "Laisse de l'eau et du grain, elle fait le reste.",
+  "Le lien est dans la bio."
+ ],
+ "g_hiver": [
+  "Décembre. Il fait nuit à dix-sept heures.",
+  "Et toi, tu rentres à dix-huit heures trente.",
+  "Pendant une heure et demie, ton poulailler reste ouvert, dans le noir.",
+  "Avec une porte automatique, tu règles l'heure sur l'écran.",
+  "À dix-sept heures, elle se ferme. Même si tu n'es pas là.",
+  "Le renard arrive trop tard.",
+  "Le lien est dans la bio."
+ ],
+ "g_bain": [
+  "Ta poule se roule par terre ? Elle n'est pas malade.",
+  "Elle prend sa douche.",
+  "La poussière la débarrasse des poux et des parasites cachés sous ses plumes.",
+  "Sans coin pour ça, elle creuse des trous partout dans ton jardin.",
+  "Donne-lui un coin de sable sec, ou de terre fine, à l'abri de la pluie.",
+  "Elle ira toute seule.",
+  "Abonne-toi pour d'autres astuces."
+ ],
+ "g_730": [
+  "Sept cent trente fois par an.",
+  "C'est le nombre de fois où tu ouvres et fermes ton poulailler.",
+  "Matin et soir. Sous la pluie, dans le froid, même le dimanche.",
+  "Et il suffit d'un seul oubli pour que le renard passe.",
+  "Une porte automatique le fait à ta place, à l'heure que tu choisis.",
+  "Sept cent trente fois. Sans toi.",
+  "Le lien est dans la bio."
+ ]
+}

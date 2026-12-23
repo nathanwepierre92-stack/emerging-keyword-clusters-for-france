@@ -1,0 +1,558 @@
+<title>Poulailler Serein, démo boutique</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Démo boutique Poulailler Serein : porte automatique, accessoires, panier avec offre lot">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    color-scheme: light;
+    --green: #24382B;
+    --green-2: #1B2B21;
+    --green-soft: #33503D;
+    --on-green: #F6F1E5;
+    --on-green-mute: #BFCDB9;
+    --cream: #F6F1E5;
+    --cream-2: #EDE5D2;
+    --paper: #FFFDF7;
+    --ink: #1D2B22;
+    --ink-mute: #56635A;
+    --line: #DDD2B8;
+    --terra: #C65D32;
+    --terra-deep: #9C4420;
+    --cta: #D92B2B;
+    --cta-deep: #B81F1F;
+    --ok: #1F6B3D;
+    --ok-bg: #E1F0E3;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    --gut-l: max(16px, env(safe-area-inset-left));
+    --gut-r: max(16px, env(safe-area-inset-right));
+    --display: "Bricolage Grotesque", "Figtree", system-ui, sans-serif;
+    --body: "Figtree", system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--terra); color: #fff; }
+  img { display: block; max-width: 100%; height: auto; }
+  h1, h2, h3, p { margin: 0; }
+  h1, h2, h3 { font-family: var(--display); letter-spacing: -0.025em; line-height: 1.05; text-wrap: balance; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--terra); outline-offset: 3px; }
+  .num { font-variant-numeric: tabular-nums; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding-left: var(--gut-l); padding-right: var(--gut-r); }
+
+  /* ---------- Bandeau démo + en-tête ---------- */
+  .demo-note {
+    background: var(--green-2); color: var(--on-green-mute);
+    font-size: 13.5px; text-align: center; padding: 8px var(--gut-r) 8px var(--gut-l);
+  }
+  .demo-note strong { color: var(--on-green); font-weight: 600; }
+  header.top { background: var(--green); color: var(--on-green); position: sticky; top: 0; z-index: 20; }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: -0.03em; display: flex; align-items: center; gap: 10px; }
+  .brand svg { width: 26px; height: 26px; }
+  .cart-btn {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px;
+    background: transparent; border: 1.5px solid rgba(246,241,229,.45); color: var(--on-green); font-weight: 600;
+    transition: transform 140ms var(--ease-out), background-color 160ms ease, border-color 160ms ease;
+  }
+  .cart-btn svg { width: 20px; height: 20px; }
+  .cart-btn:active { transform: scale(0.97); }
+  .cart-count {
+    min-width: 24px; height: 24px; padding: 0 6px; display: inline-grid; place-items: center;
+    background: var(--terra); color: #fff; font-size: 13.5px; font-weight: 700;
+    transition: transform 220ms var(--ease-out);
+  }
+  .cart-count.bump { transform: scale(1.25); }
+
+  /* ---------- Hero ---------- */
+  .hero { background: var(--green); color: var(--on-green); }
+  .hero .wrap { display: grid; gap: 28px; padding-top: 36px; }
+  .hero h1 { font-size: clamp(2.35rem, 7.2vw, 4.6rem); font-weight: 800; letter-spacing: -0.035em; }
+  .hero h1 em { font-style: normal; color: #F0A97F; }
+  .hero-lead { margin-top: 18px; max-width: 46ch; color: var(--on-green-mute); font-size: 1.08rem; }
+  .hero-name { margin-top: 26px; font-weight: 600; max-width: 40ch; }
+  .buy { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+  .price-big { font-family: var(--display); font-weight: 700; font-size: 2.4rem; letter-spacing: -0.03em; line-height: 1; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 52px; padding: 0 26px; border: 0; font-weight: 700; font-size: 1.02rem;
+    transition: transform 140ms var(--ease-out), background-color 160ms ease, color 160ms ease;
+    user-select: none;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .btn-light { background: var(--on-green); color: var(--green); }
+  .btn-terra { background: var(--terra-deep); color: #fff; }
+  .btn-red { background: var(--cta); color: #fff; width: 100%; min-height: 56px; font-size: 1.08rem; }
+  .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); min-height: 46px; padding: 0 18px; font-size: .97rem; }
+  .ship { display: flex; align-items: center; gap: 9px; font-size: .95rem; }
+  .ship svg { width: 19px; height: 19px; flex: none; }
+  .hero .ship { margin-top: 16px; color: var(--on-green-mute); }
+  .hero-photo { position: relative; align-self: end; }
+  .hero-photo img { width: 100%; aspect-ratio: 4 / 4.6; object-fit: cover; object-position: 50% 62%; }
+  .hero-photo figcaption { position: absolute; left: 0; bottom: 0; background: rgba(27,43,33,.82); color: var(--on-green-mute); font-size: 12.5px; padding: 5px 10px; }
+  figure { margin: 0; }
+
+  /* ---------- Démonstration minuterie ---------- */
+  .timer { padding: 72px 0 64px; }
+  .timer .wrap { display: grid; gap: 36px; align-items: center; }
+  .timer h2 { font-size: clamp(1.9rem, 4.6vw, 3rem); font-weight: 700; }
+  .timer p.lead { margin-top: 14px; max-width: 52ch; color: var(--ink-mute); }
+  .sim { background: var(--paper); border: 1px solid var(--line); padding: 20px; }
+  .scene { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #9CC7DC; transition: background-color 500ms ease; }
+  .scene svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #sky-orb { transition: transform 500ms var(--ease-out), fill 500ms ease; }
+  #door-panel { transition: transform 900ms var(--ease-in-out); }
+  .sim-read { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 16px; }
+  .sim-time { font-family: var(--display); font-weight: 700; font-size: 1.9rem; letter-spacing: -0.02em; }
+  .sim-state { font-weight: 700; padding: 4px 10px; background: var(--ok-bg); color: var(--ok); transition: background-color 200ms ease, color 200ms ease; }
+  .sim-state.closed { background: var(--green); color: var(--on-green); }
+  .sim label { display: block; margin-top: 14px; font-size: .93rem; color: var(--ink-mute); }
+  input[type=range] { width: 100%; margin: 8px 0 0; height: 32px; accent-color: var(--terra-deep); touch-action: pan-y; }
+  .sim-foot { margin-top: 6px; font-size: .88rem; color: var(--ink-mute); }
+  .facts { margin: 26px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+  .facts li { display: flex; gap: 12px; align-items: flex-start; }
+  .facts svg { width: 22px; height: 22px; flex: none; margin-top: 2px; color: var(--terra-deep); }
+  .screen-photo { margin-top: 28px; display: grid; grid-template-columns: 112px 1fr; gap: 16px; align-items: center; font-size: .93rem; color: var(--ink-mute); }
+  .screen-photo img { aspect-ratio: 1; object-fit: cover; object-position: 50% 48%; }
+
+  /* ---------- Offre lot ---------- */
+  .lot { background: var(--terra-deep); color: #fff; }
+  .lot .wrap { padding-top: 44px; padding-bottom: 44px; display: grid; gap: 22px; align-items: center; }
+  .lot h2 { font-size: clamp(1.7rem, 4.4vw, 2.7rem); font-weight: 800; }
+  .lot p { color: #F7DCCD; max-width: 50ch; margin-top: 10px; }
+  .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1.5px solid rgba(255,255,255,.55); }
+  .steps div { padding: 16px 18px; }
+  .steps div + div { border-left: 1.5px solid rgba(255,255,255,.55); }
+  .steps b { display: block; font-family: var(--display); font-size: 2.1rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  .steps span { font-size: .95rem; color: #F7DCCD; }
+
+  /* ---------- Accessoires ---------- */
+  .shop { padding: 76px 0 40px; }
+  .shop h2 { font-size: clamp(1.9rem, 4.6vw, 3rem); font-weight: 700; }
+  .shop .sub { margin-top: 10px; color: var(--ink-mute); max-width: 56ch; }
+  .rows { margin-top: 34px; border-top: 1px solid var(--line); }
+  .row { display: grid; grid-template-columns: 112px 1fr; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .row-img { overflow: hidden; align-self: start; }
+  .row-img img { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform 500ms var(--ease-out); }
+  .row h3 { font-size: 1.18rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.2; }
+  .row p.blurb { margin-top: 8px; color: var(--ink-mute); font-size: .97rem; max-width: 58ch; }
+  .row .ship { margin-top: 10px; color: var(--ink-mute); font-size: .9rem; }
+  .row-buy { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+  .row-price { font-family: var(--display); font-weight: 700; font-size: 1.55rem; letter-spacing: -0.02em; }
+  .btn-add .lbl { display: inline-block; transition: opacity 160ms ease, filter 160ms ease; }
+  .btn-add.swap .lbl { opacity: 0; filter: blur(2px); }
+
+  /* ---------- Bas de page ---------- */
+  .trust { padding: 36px 0 64px; }
+  .trust ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .trust li { display: flex; gap: 12px; align-items: center; font-weight: 600; }
+  .trust svg { width: 24px; height: 24px; color: var(--green); flex: none; }
+  footer { background: var(--green-2); color: var(--on-green-mute); font-size: .9rem; padding: 26px 0 34px; }
+  footer strong { color: var(--on-green); }
+
+  /* ---------- Panier (tiroir) ---------- */
+  dialog.cart {
+    border: 0; padding: 0; margin: 0; color: var(--ink); background: var(--cream);
+    position: fixed; inset: auto 0 0 0; width: 100%; max-width: none; max-height: 92dvh; height: 92dvh;
+    display: none; flex-direction: column;
+    transform: translateY(100%);
+    transition: transform 320ms var(--ease-drawer), overlay 320ms allow-discrete, display 320ms allow-discrete;
+  }
+  dialog.cart[open] { display: flex; transform: translateY(0); transition-duration: 440ms; }
+  @starting-style { dialog.cart[open] { transform: translateY(100%); } }
+  dialog.cart::backdrop { background: rgba(20,30,23,0); transition: background-color 320ms ease, overlay 320ms allow-discrete, display 320ms allow-discrete; }
+  dialog.cart[open]::backdrop { background: rgba(20,30,23,.55); }
+  @starting-style { dialog.cart[open]::backdrop { background: rgba(20,30,23,0); } }
+  .cart-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; background: var(--green); color: var(--on-green); flex: none; }
+  .cart-head h2 { font-size: 1.35rem; font-weight: 700; }
+  .x { width: 44px; height: 44px; display: grid; place-items: center; background: transparent; border: 0; color: var(--on-green); transition: transform 140ms var(--ease-out); }
+  .x:active { transform: scale(0.94); }
+  .x svg { width: 22px; height: 22px; }
+  .cart-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 16px 18px 8px; }
+  .cart-foot { flex: none; padding: 14px 18px max(16px, env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--line); }
+
+  .tier { background: var(--paper); border: 1px solid var(--line); padding: 12px 14px; }
+  .tier-msg { font-weight: 600; font-size: .97rem; }
+  .tier-bar { margin-top: 10px; height: 8px; background: var(--cream-2); position: relative; overflow: hidden; }
+  .tier-fill { position: absolute; inset: 0; background: var(--ok); transform-origin: left; transform: scaleX(0); transition: transform 380ms var(--ease-out); }
+  .tier-marks { display: flex; justify-content: space-between; margin-top: 6px; font-size: .82rem; color: var(--ink-mute); }
+
+  .lines { list-style: none; margin: 16px 0 0; padding: 0; }
+  .line { display: grid; grid-template-columns: 72px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .line img { width: 72px; aspect-ratio: 1; object-fit: cover; }
+  .line-name { font-weight: 600; font-size: .96rem; line-height: 1.3; }
+  .line-ship { margin-top: 4px; font-size: .84rem; color: var(--ink-mute); }
+  .line-row { margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .qty { display: inline-flex; align-items: center; border: 1.5px solid var(--ink); }
+  .qty button { width: 40px; height: 40px; background: transparent; border: 0; display: grid; place-items: center; transition: transform 120ms var(--ease-out), background-color 140ms ease; }
+  .qty button:active { transform: scale(0.9); }
+  .qty button svg { width: 16px; height: 16px; }
+  .qty output { min-width: 30px; text-align: center; font-weight: 700; }
+  .line-price { font-weight: 700; }
+  .empty { padding: 34px 0 20px; text-align: center; color: var(--ink-mute); }
+  .empty b { display: block; font-family: var(--display); font-size: 1.35rem; color: var(--ink); margin-bottom: 6px; letter-spacing: -0.02em; }
+
+  .upsell { margin-top: 20px; }
+  .upsell h3 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; }
+  .up-card { margin-top: 10px; display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; background: var(--paper); border: 1px solid var(--line); padding: 10px; }
+  .up-card img { width: 64px; aspect-ratio: 1; object-fit: cover; }
+  .up-name { font-size: .9rem; font-weight: 600; line-height: 1.25; }
+  .up-price { font-size: .9rem; color: var(--ink-mute); margin-top: 2px; }
+
+  .sum { display: grid; gap: 6px; font-size: .98rem; }
+  .sum div { display: flex; justify-content: space-between; gap: 12px; }
+  .sum .save { color: var(--ok); font-weight: 700; background: var(--ok-bg); padding: 6px 10px; margin: 2px -10px; }
+  .sum .total { font-family: var(--display); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; margin-top: 2px; }
+  .cart-foot .btn-red { margin-top: 12px; }
+  .btn-red[disabled] { background: #C9C2B0; color: #5F5A4C; cursor: not-allowed; }
+  .pay-note { min-height: 1.4em; margin-top: 10px; font-size: .88rem; text-align: center; color: var(--ink-mute); }
+  .pay-note.on { color: var(--terra-deep); font-weight: 600; }
+  .mini-trust { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; font-size: .82rem; color: var(--ink-mute); }
+  .mini-trust li { display: inline-flex; align-items: center; gap: 6px; }
+  .mini-trust svg { width: 15px; height: 15px; color: var(--ok); }
+
+  /* ---------- Entrée du hero (un seul moment orchestré) ---------- */
+  .rise { opacity: 0; transform: translateY(14px); animation: rise 700ms var(--ease-out) forwards; }
+  .rise.d1 { animation-delay: 60ms; } .rise.d2 { animation-delay: 130ms; } .rise.d3 { animation-delay: 190ms; }
+  .reveal { clip-path: inset(0 0 100% 0); animation: reveal 1000ms var(--ease-in-out) 120ms forwards; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  @keyframes reveal { to { clip-path: inset(0 0 0 0); } }
+
+  @media (hover: hover) and (pointer: fine) {
+    .cart-btn:hover { background: rgba(246,241,229,.1); border-color: var(--on-green); }
+    .btn-light:hover { background: #fff; }
+    .btn-terra:hover { background: #853815; }
+    .btn-red:not([disabled]):hover { background: var(--cta-deep); }
+    .btn-ghost:hover { background: var(--ink); color: var(--cream); }
+    .qty button:hover { background: var(--cream-2); }
+    .row:hover .row-img img { transform: scale(1.04); }
+  }
+
+  @media (min-width: 720px) {
+    body { font-size: 18px; }
+    .hero .wrap { grid-template-columns: 1.08fr .92fr; gap: 48px; padding-top: 56px; align-items: center; }
+    .hero-copy { padding-bottom: 56px; }
+    .hero-photo img { aspect-ratio: 4 / 5; }
+    .timer .wrap { grid-template-columns: 1fr 1fr; gap: 56px; }
+    .lot .wrap { grid-template-columns: 1.2fr 1fr; gap: 48px; }
+    .row { grid-template-columns: 200px 1fr auto; gap: 28px; padding: 28px 0; align-items: center; }
+    .row-buy { grid-column: auto; flex-direction: column; align-items: flex-end; gap: 12px; min-width: 190px; }
+    .trust ul { grid-template-columns: repeat(3, 1fr); }
+    dialog.cart { inset: 0 0 0 auto; width: 440px; height: 100dvh; max-height: 100dvh; transform: translateX(100%); }
+    dialog.cart[open] { transform: translateX(0); }
+    @starting-style { dialog.cart[open] { transform: translateX(100%); } }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rise, .reveal { animation: none; opacity: 1; transform: none; clip-path: none; }
+    dialog.cart, dialog.cart[open] { transition: none; }
+    #door-panel, #sky-orb, .tier-fill, .row-img img { transition: none; }
+    .btn:active, .cart-btn:active, .qty button:active { transform: none; }
+  }
+</style>
+
+<div class="demo-note"><strong>Page de démonstration.</strong> Mêmes produits et mêmes prix que la boutique. Aucune commande, aucun paiement.</div>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/></svg>
+      Poulailler Serein
+    </div>
+    <button class="cart-btn" id="open-cart" type="button" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+      Panier <span class="cart-count num" id="cart-count" aria-live="polite">0</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <h1 class="rise">Vos poules rentrées chaque soir, <em>même quand vous n'êtes pas là.</em></h1>
+        <p class="hero-lead rise d1">Le renard et la fouine n'attendent qu'une porte restée ouverte. Celle-ci se ferme toute seule à l'heure choisie, et s'ouvre le matin sans vous lever à l'aube.</p>
+        <p class="hero-name rise d2">Porte automatique poulailler en aluminium, minuterie programmable</p>
+        <div class="buy rise d2">
+          <span class="price-big num">92,57&nbsp;€</span>
+          <button class="btn btn-light btn-add" type="button" data-add="porte"><span class="lbl">Ajouter au panier</span></button>
+        </div>
+        <p class="ship rise d3">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7.5" cy="17.5" r="1.7"/><circle cx="17.5" cy="17.5" r="1.7"/></svg>
+          Livraison estimée : 3 à 8 jours ouvrés
+        </p>
+      </div>
+      <figure class="hero-photo reveal">
+        <img src="img/porte.jpg" width="900" height="1385" alt="Porte automatique noire sur un poulailler en bois, une poule sort par la trappe (visuel d'illustration)">
+        <figcaption>Visuel d'illustration</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="timer">
+    <div class="wrap">
+      <div>
+        <h2>Vous choisissez l'heure. Elle s'en occupe.</h2>
+        <p class="lead">Faites glisser le curseur pour voir une journée passer. Dans cet exemple, la porte est réglée pour s'ouvrir à 6&nbsp;h et se fermer à 18&nbsp;h, comme sur l'écran de la photo.</p>
+        <ul class="facts">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Une heure d'ouverture et une heure de fermeture, réglées sur l'écran.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="4" width="10" height="16"/><path d="M10 2.5h4"/><path d="M10.5 10h3M12 8.5v3M10.5 15.5h3"/></svg><span>Fonctionne à piles : pas de prise ni de câble à tirer jusqu'au poulailler.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17"/><path d="M5 9h14"/><path d="M9 13.5h6"/></svg><span>Cadre et trappe en aluminium, 27,5 × 36 cm.</span></li>
+        </ul>
+        <div class="screen-photo">
+          <img src="img/porte2.jpg" width="760" height="760" loading="lazy" alt="Écran de la minuterie : heure, ouverture à 6 h, fermeture à 18 h">
+          <span>L'écran de réglage, sur la porte. Trois boutons : ouvrir, fermer, régler.</span>
+        </div>
+      </div>
+
+      <div class="sim" aria-label="Simulation d'une journée">
+        <div class="scene" id="scene">
+          <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <circle id="sky-orb" cx="0" cy="0" r="15" fill="#FFD76A"/>
+            <rect x="0" y="150" width="320" height="50" fill="#5E7B4A"/>
+            <path d="M96 78 160 38l64 40v84H96z" fill="#C89A62"/>
+            <path d="M88 82 160 34l72 48" fill="none" stroke="#7B5632" stroke-width="7" stroke-linecap="square"/>
+            <g stroke="#B08350" stroke-width="1"><path d="M96 96h128M96 114h128M96 132h128M96 150h128"/></g>
+            <rect x="136" y="92" width="48" height="70" fill="#15190F"/>
+            <g id="door-panel"><rect x="139" y="104" width="42" height="58" fill="#2C2F2C"/><path d="M146 112l10 22v22M174 112l-10 22v22" fill="none" stroke="#474B47" stroke-width="1.5"/></g>
+            <rect x="133" y="90" width="54" height="15" fill="#111"/>
+            <rect x="138" y="93.5" width="16" height="8" fill="#B9C9A9"/>
+            <rect x="133" y="90" width="3" height="72" fill="#111"/><rect x="184" y="90" width="3" height="72" fill="#111"/>
+          </svg>
+        </div>
+        <div class="sim-read">
+          <span class="sim-time num" id="sim-time">12 h 00</span>
+          <span class="sim-state" id="sim-state" aria-live="polite">Porte ouverte</span>
+        </div>
+        <label for="hour">Heure de la journée</label>
+        <input type="range" id="hour" min="0" max="23.5" step="0.5" value="12">
+        <p class="sim-foot">Animation d'exemple. Les heures se règlent librement sur la vraie porte.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lot">
+    <div class="wrap">
+      <div>
+        <h2>Plus vous équipez le poulailler, moins vous payez.</h2>
+        <p>La remise s'applique toute seule dans le panier, sur tous les articles de la boutique.</p>
+      </div>
+      <div class="steps">
+        <div><b class="num">−5&nbsp;€</b><span>dès 2 articles</span></div>
+        <div><b class="num">−10&nbsp;€</b><span>dès 3 articles</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="shop">
+    <div class="wrap">
+      <h2>Complétez votre poulailler</h2>
+      <p class="sub">Quatre accessoires pour l'eau, les graines, le bain de poussière et la préparation des volailles.</p>
+      <div class="rows" id="rows"></div>
+    </div>
+  </section>
+
+  <section class="trust">
+    <div class="wrap">
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>Paiement sécurisé</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7.5" cy="17.5" r="1.7"/><circle cx="17.5" cy="17.5" r="1.7"/></svg>Délais de livraison annoncés avant l'achat</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4.5V9h4.5"/></svg>14 jours pour changer d'avis</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><strong>Poulailler Serein</strong>, maquette de démonstration. Les boutons ne déclenchent aucun achat.</div>
+</footer>
+
+<dialog class="cart" id="cart" aria-labelledby="cart-title">
+  <div class="cart-head">
+    <h2 id="cart-title">Votre panier</h2>
+    <button class="x" id="close-cart" type="button" aria-label="Fermer le panier">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="cart-body">
+    <div class="tier">
+      <div class="tier-msg" id="tier-msg"></div>
+      <div class="tier-bar"><div class="tier-fill" id="tier-fill"></div></div>
+      <div class="tier-marks"><span>1 article</span><span>2 : −5 €</span><span>3 : −10 €</span></div>
+    </div>
+    <ul class="lines" id="lines"></ul>
+    <div class="upsell" id="upsell"></div>
+  </div>
+  <div class="cart-foot">
+    <div class="sum" id="sum"></div>
+    <button class="btn btn-red" id="checkout" type="button">Acheter maintenant</button>
+    <p class="pay-note" id="pay-note" role="status"></p>
+    <ul class="mini-trust">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Paiement sécurisé</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>14 jours pour changer d'avis</li>
+    </ul>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var TRUCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7.5" cy="17.5" r="1.7"/><circle cx="17.5" cy="17.5" r="1.7"/></svg>';
+  var PRODUCTS = [
+    { id: 'porte', price: 9257, img: 'img/porte.jpg', delay: '3 à 8 jours ouvrés',
+      name: 'Porte automatique poulailler en aluminium, minuterie programmable',
+      alt: 'Porte automatique noire sur un poulailler en bois' },
+    { id: 'mangeoires', price: 3090, img: 'img/mangeoires.jpg', delay: '4 à 14 jours ouvrés',
+      name: 'Lot de 2 mangeoires à ressort pour poules, boule transparente sur piquet',
+      alt: '2 mangeoires à ressort remplies de graines dans un parcours à poules',
+      blurb: 'Des poules occupées sont des poules plus calmes. Elles tapent la boule pour faire tomber les graines, bougent et mangent plus lentement.' },
+    { id: 'abreuvoirs', price: 3490, img: 'img/abreuvoirs.jpg', delay: '4 à 14 jours ouvrés',
+      name: 'Lot de 18 abreuvoirs automatiques à coupelle pour poules, foret inclus',
+      alt: 'Coupelles abreuvoirs rouges montées sur un seau, poules qui boivent',
+      blurb: "De l'eau propre, toujours, sans corvée. L'eau reste dans votre seau fermé et la coupelle se remplit quand une poule boit." },
+    { id: 'cone', price: 4290, img: 'img/cone.jpg', delay: '4 à 14 jours ouvrés',
+      name: 'Cône de contention pour volailles en métal noir, large ouverture',
+      alt: 'Cône de contention en métal noir fixé sur un poteau',
+      blurb: 'Immobiliser la volaille calmement et sans se battre. Elle se calme tout de suite et ne se débat plus.' },
+    { id: 'bain', price: 5190, img: 'img/bain.jpg', delay: '4 à 14 jours ouvrés',
+      name: 'Bain de sable réglable pour poules 200 × 15 cm, bordure souple sans fond',
+      alt: 'Poules prenant un bain de sable dans la bordure réglable',
+      blurb: "Le bain de poussière, c'est la douche de vos poules. Elles ont leur coin à elles, au lieu de creuser partout dans le jardin." }
+  ];
+  var byId = {};
+  PRODUCTS.forEach(function (p) { byId[p.id] = p; });
+  var cart = {};
+  var $ = function (id) { return document.getElementById(id); };
+  var fmt = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' });
+  var eur = function (c) { return fmt.format(c / 100); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+  /* Liste des accessoires */
+  $('rows').innerHTML = PRODUCTS.filter(function (p) { return p.id !== 'porte'; }).map(function (p) {
+    return '<article class="row">' +
+      '<div class="row-img"><img src="' + p.img + '" width="720" height="720" loading="lazy" alt="' + esc(p.alt) + '"></div>' +
+      '<div><h3>' + esc(p.name) + '</h3><p class="blurb">' + esc(p.blurb) + '</p>' +
+      '<p class="ship">' + TRUCK + 'Livraison estimée : ' + p.delay + '</p></div>' +
+      '<div class="row-buy"><span class="row-price num">' + eur(p.price) + '</span>' +
+      '<button class="btn btn-terra btn-add" type="button" data-add="' + p.id + '"><span class="lbl">Ajouter au panier</span></button></div>' +
+      '</article>';
+  }).join('');
+
+  function count() { var n = 0; for (var k in cart) n += cart[k]; return n; }
+  function discount(n) { return n >= 3 ? 1000 : n >= 2 ? 500 : 0; }
+
+  function render() {
+    var n = count(), sub = 0, ids = Object.keys(cart);
+    ids.forEach(function (id) { sub += byId[id].price * cart[id]; });
+    var off = discount(n);
+
+    $('cart-count').textContent = n;
+    $('tier-msg').textContent = n === 0 ? 'Dès 2 articles : 5 € de remise. Dès 3 : 10 €.'
+      : n === 1 ? 'Ajoutez 1 article et gagnez 5 € de remise.'
+      : n === 2 ? '5 € de remise gagnés. Encore 1 article pour 10 €.'
+      : '10 € de remise gagnés, le maximum.';
+    $('tier-fill').style.transform = 'scaleX(' + (n === 0 ? 0 : n === 1 ? 0.18 : n === 2 ? 0.59 : 1) + ')';
+
+    $('lines').innerHTML = n === 0
+      ? '<li class="empty"><b>Votre panier est vide</b>Ajoutez la porte ou un accessoire pour voir le panier fonctionner.</li>'
+      : ids.map(function (id) {
+          var p = byId[id];
+          return '<li class="line"><img src="' + p.img + '" alt="" width="72" height="72">' +
+            '<div><div class="line-name">' + esc(p.name) + '</div>' +
+            '<div class="line-ship">Livraison estimée : ' + p.delay + '</div>' +
+            '<div class="line-row"><div class="qty">' +
+            '<button type="button" data-dec="' + id + '" aria-label="Retirer un exemplaire"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>' +
+            '<output class="num">' + cart[id] + '</output>' +
+            '<button type="button" data-inc="' + id + '" aria-label="Ajouter un exemplaire"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>' +
+            '</div><span class="line-price num">' + eur(p.price * cart[id]) + '</span></div></div></li>';
+        }).join('');
+
+    var rest = PRODUCTS.filter(function (p) { return !cart[p.id]; }).sort(function (a, b) { return a.price - b.price; });
+    $('upsell').innerHTML = (n > 0 && rest.length)
+      ? '<h3>Complétez votre poulailler</h3><div class="up-card"><img src="' + rest[0].img + '" alt="" width="64" height="64">' +
+        '<div><div class="up-name">' + esc(rest[0].name) + '</div><div class="up-price num">' + eur(rest[0].price) + '</div></div>' +
+        '<button class="btn btn-ghost" type="button" data-inc="' + rest[0].id + '">Ajouter</button></div>'
+      : '';
+
+    $('sum').innerHTML =
+      '<div><span>Sous-total</span><span class="num">' + eur(sub) + '</span></div>' +
+      (off ? '<div class="save"><span>Vous économisez</span><span class="num">−' + eur(off) + '</span></div>' : '') +
+      '<div class="total"><span>Total</span><span class="num">' + eur(sub - off) + '</span></div>';
+    $('checkout').disabled = n === 0;
+    $('pay-note').textContent = ''; $('pay-note').classList.remove('on');
+  }
+
+  function add(id, d) {
+    cart[id] = (cart[id] || 0) + d;
+    if (cart[id] <= 0) delete cart[id];
+    render();
+    var c = $('cart-count');
+    c.classList.add('bump');
+    setTimeout(function () { c.classList.remove('bump'); }, 180);
+  }
+
+  var dlg = $('cart');
+  function openCart() { if (!dlg.open) dlg.showModal(); }
+  $('open-cart').addEventListener('click', openCart);
+  $('close-cart').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-add],[data-inc],[data-dec]');
+    if (!b) return;
+    if (b.dataset.add) {
+      add(b.dataset.add, 1);
+      var lbl = b.querySelector('.lbl');
+      b.classList.add('swap');
+      setTimeout(function () { lbl.textContent = 'Ajouté'; b.classList.remove('swap'); }, 150);
+      setTimeout(function () { b.classList.add('swap'); }, 1500);
+      setTimeout(function () { lbl.textContent = 'Ajouter au panier'; b.classList.remove('swap'); }, 1650);
+      openCart();
+    } else if (b.dataset.inc) add(b.dataset.inc, 1);
+    else add(b.dataset.dec, -1);
+  });
+
+  $('checkout').addEventListener('click', function () {
+    var n = $('pay-note');
+    n.textContent = 'Démonstration : le paiement se fait uniquement sur la vraie boutique.';
+    n.classList.add('on');
+  });
+
+  /* Simulation de la minuterie : ouverture 6 h, fermeture 18 h */
+  var hour = $('hour'), scene = $('scene'), orb = $('sky-orb'), panel = $('door-panel');
+  function sim() {
+    var t = parseFloat(hour.value), open = t >= 6 && t < 18;
+    var h = Math.floor(t), m = t % 1 ? '30' : '00';
+    $('sim-time').textContent = h + ' h ' + m;
+    hour.setAttribute('aria-valuetext', h + ' h ' + m);
+    var st = $('sim-state');
+    st.textContent = open ? 'Porte ouverte' : 'Porte fermée';
+    st.classList.toggle('closed', !open);
+    panel.style.transform = open ? 'translateY(-46px)' : 'translateY(0)';
+    var day = t >= 6 && t < 18;
+    var p = day ? (t - 6) / 12 : ((t + 6) % 24) / 12;      /* 0 → 1 d'un bord à l'autre */
+    var x = 30 + p * 260, y = 96 - Math.sin(p * Math.PI) * 66;
+    orb.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+    orb.style.fill = day ? '#FFD76A' : '#E9EDF2';
+    var dusk = (t >= 5 && t < 7) || (t >= 17 && t < 19);
+    scene.style.backgroundColor = dusk ? '#E4A77B' : day ? '#9CC7DC' : '#1D2A44';
+  }
+  hour.addEventListener('input', sim);
+  sim();
+  render();
+})();
+</script>
